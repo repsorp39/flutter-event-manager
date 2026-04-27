@@ -48,7 +48,7 @@ class EventUtils {
         );
   }
 
-  bool onLive(EventModel event) {
+  static bool onLive(EventModel event) {
     final now = DateTime.now();
     bool isToday =
         event.eventDate.year == now.year &&

@@ -164,7 +164,13 @@ class _MyHomePageState extends State<MyHomePage> {
                   shrinkWrap: true,
                   physics: NeverScrollableScrollPhysics(),
                   itemBuilder: (contex, index) {
-                    return Eventcard(event: events[index]);
+                    return Padding(
+                      padding: const EdgeInsets.symmetric(
+                        vertical: 8.0,
+                        horizontal: 16.0,
+                      ),
+                      child: Eventcard(event: events[index]),
+                    );
                   },
                 );
               },
@@ -178,19 +184,42 @@ class _MyHomePageState extends State<MyHomePage> {
 
 class Eventcard extends StatelessWidget {
   final EventModel event;
-  const isLive = EventUtils.onLive();
   Eventcard({required this.event});
   @override
   Widget build(BuildContext context) {
+    final bool isLive = EventUtils.onLive(event);
     return Container(
-      width: 120,
-      decoration: BoxDecoration(),
+      decoration: BoxDecoration(
+        boxShadow: [BoxShadow(color: Colors.black12, blurRadius: 4)],
+        borderRadius: BorderRadius.circular(4),
+        color: Colors.white,
+      ),
       child: Row(
         children: [
           Stack(
             children: [
-              ClipRRect(child: Image.network(event.imageUrl),),
-              if(isLive) Positioned(top: 8, left: 8, child: Text("Live")),
+              Container(
+                width: 100,
+                height: 100,
+                child: ClipRRect(
+                  child: Image.network(event.imageUrl, fit: BoxFit.cover),
+                ),
+              ),
+              if (isLive)
+                Positioned(
+                  top: 8,
+                  left: 8,
+                  child: Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: Colors.red,
+                        borderRadius: BorderRadius.circular(3),
+                      ),
+                      child: Text("Live"),
+                    ),
+                  ),
+                ),
             ],
           ),
           Expanded(
@@ -199,7 +228,13 @@ class Eventcard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text("data"),
+                  Text(
+                    event.title,
+                    style: TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                  Text(
+                    "${event.eventDate.day}/${event.eventDate.month}/${event.eventDate.year}",
+                  ),
                   Row(
                     children: [
                       ElevatedButton(
