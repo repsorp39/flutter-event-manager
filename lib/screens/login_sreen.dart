@@ -127,6 +127,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(18),
                   ),
+                  
                   child: Padding(
                     padding: const EdgeInsets.all(28),
                     child: Form(
@@ -135,11 +136,36 @@ class _LoginScreenState extends State<LoginScreen> {
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                        const Icon(
-                          Icons.event_note_rounded,
-                          size: 48,
-                          color: Color.fromARGB(255, 118, 55, 163),
+                           const SizedBox(height: 14),
+                        const Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(
+                              Icons.event_available_rounded,
+                              size: 40,
+                              color: Color.fromARGB(255, 118, 55, 163),
+                            ),
+                            SizedBox(width: 10),
+                            Text(
+                              "Bienvenue à EventManager",
+                              style: TextStyle(
+                                fontSize: 24,
+                                fontWeight: FontWeight.bold,
+                                color: Color.fromARGB(255, 118, 55, 163),
+                              ),
+                            ),
+                          ],
                         ),
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(14),
+                          child: Image.asset(
+                            'assets/images/event_manager_13.jpg',
+                            height: 240,
+                            width: double.infinity,
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                       
                         const SizedBox(height: 12),
                         const Text(
                           "Connexion",
@@ -151,7 +177,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                         const SizedBox(height: 8),
                         const Text(
-                          "Connecte-toi pour gérer tes événements.",
+                          "Connectez-vous pour gérer vos événements.",
                           textAlign: TextAlign.center,
                           style: TextStyle(color: Color.fromARGB(255, 118, 55, 163)),
                         ),
@@ -280,7 +306,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            const Text("Pas encore de compte ?"),
+                            const Text("Vous n'avez pas de compte ?"),
                             TextButton(
                               onPressed: () {
                                 Navigator.push(

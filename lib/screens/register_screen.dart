@@ -115,7 +115,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         const Icon(
-                          Icons.event_note_rounded,
+                          Icons.event_available_rounded,
                           size: 48,
                           color: Color.fromARGB(255, 118, 55, 163),
                         ),
@@ -130,7 +130,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         ),
                         const SizedBox(height: 8),
                         const Text(
-                          "Inscris-toi pour rejoindre les événements.",
+                          "Inscrivez-vous pour rejoindre les événements.",
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             color: Color.fromARGB(255, 118, 55, 163),
@@ -271,7 +271,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                     ),
                                   )
                                 : const Text(
-                                    "Créer mon compte",
+                                    "Créer un compte",
                                     style: TextStyle(
                                       fontSize: 16,
                                       fontWeight: FontWeight.bold,
