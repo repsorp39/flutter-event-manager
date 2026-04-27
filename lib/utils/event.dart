@@ -10,7 +10,8 @@ class EventUtils {
   //Créer un évènement
   static Future<void> createEvent({
     required String title,
-    required String eventDate,
+    required DateTime eventDate,
+    required String description,
   }) async {
     try {
       // Vérifie qu'un utilisateur est connecté
@@ -21,6 +22,7 @@ class EventUtils {
         id: '',
         authorId: user.uid,
         title: title,
+        description: description,
         eventDate: eventDate,
       );
 
@@ -42,6 +44,15 @@ class EventUtils {
               .map((doc) => EventModel.fromMap(doc.id, doc.data()))
               .toList(),
         );
+  }
+
+  bool onLive(EventModel event) {
+    final now = DateTime.now();
+    bool isToday =
+        event.eventDate.year == now.year &&
+        event.eventDate.month == now.month &&
+        event.eventDate.day == now.day;
+    return isToday;
   }
 
   static Stream<List<EventModel>> listMyEvents() {

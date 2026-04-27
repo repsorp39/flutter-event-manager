@@ -2,12 +2,14 @@ class EventModel {
   final String id;
   final String authorId;
   final String title;
-  final String eventDate;
+  final String description;
+  final DateTime eventDate;
 
   EventModel({
     required this.id,
     required this.authorId,
     required this.title,
+    required this.description,
     required this.eventDate,
   });
 
@@ -15,7 +17,8 @@ class EventModel {
     id: id,
     authorId: map["authorId"] ?? '',
     title: map["title"] ?? '',
-    eventDate: map["eventDate"] ?? '',
+    description: map["description"] ?? '' ,
+    eventDate: map["eventDate"] ,
   );
 
   Map<String, dynamic> toMap() => {

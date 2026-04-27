@@ -1,3 +1,5 @@
+import 'package:event_manager/models/event.model.dart';
+import 'package:event_manager/utils/event.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 
@@ -32,19 +34,20 @@ class MyApp extends StatelessWidget {
         // This works for code too, not just values: Most code changes can be
         // tested with just a hot reload.
         colorScheme: ColorScheme(
-          primary: Color(0xFF000000), 
-          onPrimary: Color(0xFFffffff) ,
+          brightness: Brightness.light,
+          primary: Color(0xFF000000),
+          onPrimary: Color(0xFFffffff),
           secondary: Color(0xFF4b41e1),
           onSecondary: Color(0xFFffffff),
           error: Color(0xFFba1a1a),
-          onError: Color(0xFFffffff), 
+          onError: Color(0xFFffffff),
           surface: Color(0xFFf7f9fb),
           onSurface: Color(0xFF191c1e),
           onBackground: Color(0xFF191c1e),
-          errorContainer : Color(0xFFffdad6),
+          errorContainer: Color(0xFFffdad6),
           secondaryFixedDim: Color(0xFFc3c0ff),
           surfaceDim: Color(0xFFd8dadc),
-          onTertiaryContainer: Color(0xFF009668) ,
+          onTertiaryContainer: Color(0xFF009668),
           inverseSurface: Color(0xFF2d3133),
           primaryContainer: Color(0xFF131b2e),
           tertiaryContainer: Color(0xFF002113),
@@ -52,34 +55,33 @@ class MyApp extends StatelessWidget {
           tertiaryFixed: Color(0xFF6ffbbe),
           onTertiaryFixed: Color(0XFF002113),
           surfaceContainerHigh: Color(0xFFe6e8ea),
-          inverseOnSurface: Color(0xFFeff1f3),
           onSurfaceVariant: Color(0xFF45464d),
           surfaceContainerHighest: Color(0xFFe0e3e5),
           onPrimaryFixed: Color(0xFF131b2e),
-          tertiary: Color(0xFF000000) ,
+          tertiary: Color(0xFF000000),
           onSecondaryContainer: Color(0xFFfffbff),
           onPrimaryFixedVariant: Color(0xFF3f465c),
           onSecondaryFixedVariant: Color(0xFF3323cc),
           surfaceContainerLowest: Color(0xFFffffff),
           surfaceBright: Color(0xFFf7f9fb),
-          primaryFixed:Color(0xFFdae2fd) ,
+          primaryFixed: Color(0xFFdae2fd),
           onErrorContainer: Color(0xFF93000a),
           outlineVariant: Color(0xFFc6c6cd),
           background: Color(0xFFf7f9fb),
           secondaryFixed: Color(0xFFe2dfff),
           surfaceVariant: Color(0xFFe0e3e5),
-          onTertiary: Color(0xFFffffff) ,
-          secondaryContainer: Color(0xFF645efb) ,
-          surfaceTint: Color(0xFF565e74) ,
-          onSecondaryFixed: Color(0xFF0f0069) ,
-          onTertiaryFixedVariant: Color(0xFF005236) ,
+          onTertiary: Color(0xFFffffff),
+          secondaryContainer: Color(0xFF645efb),
+          surfaceTint: Color(0xFF565e74),
+          onSecondaryFixed: Color(0xFF0f0069),
+          onTertiaryFixedVariant: Color(0xFF005236),
           outline: Color(0xFF76777d),
           inversePrimary: Color(0xFFbec6e0),
           onPrimaryContainer: Color(0xFF7c839b),
-          surfaceContainerLow: Color(0xFFf2f4f6) ,
-          surfaceContainer: Color(0xFFeceef0) ,
-          tertiaryFixedDim: Color(0xFF4edea3) 
-          )
+          surfaceContainerLow: Color(0xFFf2f4f6),
+          surfaceContainer: Color(0xFFeceef0),
+          tertiaryFixedDim: Color(0xFF4edea3),
+        ),
       ),
       home: const MyHomePage(title: 'Flutter Demo Home Page'),
     );
@@ -132,33 +134,54 @@ class _MyHomePageState extends State<MyHomePage> {
                   children: [
                     Row(
                       children: [
-                        Expanded(child: Column(
-                          children: [
-                            Text("Evènements à venir"),
-                            Text("Découvrez et participez aux sessions en temps réel organisées sur l'ensemble du réseau. Réservez votre place avant qu'il n'y en ait plus.")
-                            
-                          ],
-                        ) )
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text("Evènements à venir"),
+                              Text(
+                                "Découvrez et participez aux sessions en temps réel organisées sur l'ensemble du réseau. Réservez votre place avant qu'il n'y en ait plus.",
+                              ),
+                            ],
+                          ),
+                        ),
+                        ElevatedButton(onPressed: () {}, child: Text('Creer')),
                       ],
                     ),
                   ],
                 ),
               ),
             ),
-            Padding(
-              padding: EdgeInsets.all(16.0),
-              child: Row(
-                children: [
-                  Column(
-
-                  ),
-                  ElevatedButton(onPressed: (){}, child: Text('Creer'))
-                ],
-              ),
+            StreamBuilder(
+              stream: EventUtils.listEvents(),
+              builder: (context, asyncSnapshot) {
+                if (asyncSnapshot.hasError) return Text("Erreur de chargement");
+                if (!asyncSnapshot.hasData) return Center(child: CircularProgressIndicator());
+                final events = asyncSnapshot.data!;
+                return ListView.builder(
+                  itemCount: events.length,
+                  shrinkWrap: true,
+                  physics: NeverScrollableScrollPhysics(),
+                  itemBuilder: 
+                  return Eventcard;
+              }
             )
           ],
         ),
       ),
     );
+  }
+}
+
+class Eventcard extends StatelessWidget{
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      child: Row(
+        children: [
+          
+        ],
+      ),
+    )
   }
 }
