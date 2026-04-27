@@ -12,6 +12,7 @@ class EventUtils {
     required String title,
     required DateTime eventDate,
     required String description,
+    required String imageUrl,
   }) async {
     try {
       // Vérifie qu'un utilisateur est connecté
@@ -23,6 +24,7 @@ class EventUtils {
         authorId: user.uid,
         title: title,
         description: description,
+        imageUrl: imageUrl,
         eventDate: eventDate,
       );
 

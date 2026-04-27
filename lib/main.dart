@@ -156,16 +156,19 @@ class _MyHomePageState extends State<MyHomePage> {
               stream: EventUtils.listEvents(),
               builder: (context, asyncSnapshot) {
                 if (asyncSnapshot.hasError) return Text("Erreur de chargement");
-                if (!asyncSnapshot.hasData) return Center(child: CircularProgressIndicator());
+                if (!asyncSnapshot.hasData)
+                  return Center(child: CircularProgressIndicator());
                 final events = asyncSnapshot.data!;
                 return ListView.builder(
                   itemCount: events.length,
                   shrinkWrap: true,
                   physics: NeverScrollableScrollPhysics(),
-                  itemBuilder: 
-                  return Eventcard;
-              }
-            )
+                  itemBuilder: (contex, index) {
+                    return Eventcard(event: events[index]);
+                  },
+                );
+              },
+            ),
           ],
         ),
       ),
@@ -173,15 +176,44 @@ class _MyHomePageState extends State<MyHomePage> {
   }
 }
 
-class Eventcard extends StatelessWidget{
+class Eventcard extends StatelessWidget {
+  final EventModel event;
+  const isLive = EventUtils.onLive();
+  Eventcard({required this.event});
   @override
   Widget build(BuildContext context) {
     return Container(
+      width: 120,
+      decoration: BoxDecoration(),
       child: Row(
         children: [
-          
+          Stack(
+            children: [
+              ClipRRect(child: Image.network(event.imageUrl),),
+              if(isLive) Positioned(top: 8, left: 8, child: Text("Live")),
+            ],
+          ),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text("data"),
+                  Row(
+                    children: [
+                      ElevatedButton(
+                        onPressed: () {},
+                        child: Text("Rejoindre"),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
         ],
       ),
-    )
+    );
   }
 }

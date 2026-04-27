@@ -4,6 +4,7 @@ class EventModel {
   final String title;
   final String description;
   final DateTime eventDate;
+  final String imageUrl; 
 
   EventModel({
     required this.id,
@@ -11,6 +12,7 @@ class EventModel {
     required this.title,
     required this.description,
     required this.eventDate,
+    required this.imageUrl,
   });
 
   factory EventModel.fromMap(String id, Map<String, dynamic> map) => EventModel(
@@ -18,6 +20,7 @@ class EventModel {
     authorId: map["authorId"] ?? '',
     title: map["title"] ?? '',
     description: map["description"] ?? '' ,
+    imageUrl: map["imageUrl"] ?? '',
     eventDate: map["eventDate"] ,
   );
 
