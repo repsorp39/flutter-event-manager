@@ -31,7 +31,55 @@ class MyApp extends StatelessWidget {
         //
         // This works for code too, not just values: Most code changes can be
         // tested with just a hot reload.
-        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
+        colorScheme: ColorScheme(
+          primary: Color(0xFF000000), 
+          onPrimary: Color(0xFFffffff) ,
+          secondary: Color(0xFF4b41e1),
+          onSecondary: Color(0xFFffffff),
+          error: Color(0xFFba1a1a),
+          onError: Color(0xFFffffff), 
+          surface: Color(0xFFf7f9fb),
+          onSurface: Color(0xFF191c1e),
+          onBackground: Color(0xFF191c1e),
+          errorContainer : Color(0xFFffdad6),
+          secondaryFixedDim: Color(0xFFc3c0ff),
+          surfaceDim: Color(0xFFd8dadc),
+          onTertiaryContainer: Color(0xFF009668) ,
+          inverseSurface: Color(0xFF2d3133),
+          primaryContainer: Color(0xFF131b2e),
+          tertiaryContainer: Color(0xFF002113),
+          primaryFixedDim: Color(0xFFbec6e0),
+          tertiaryFixed: Color(0xFF6ffbbe),
+          onTertiaryFixed: Color(0XFF002113),
+          surfaceContainerHigh: Color(0xFFe6e8ea),
+          inverseOnSurface: Color(0xFFeff1f3),
+          onSurfaceVariant: Color(0xFF45464d),
+          surfaceContainerHighest: Color(0xFFe0e3e5),
+          onPrimaryFixed: Color(0xFF131b2e),
+          tertiary: Color(0xFF000000) ,
+          onSecondaryContainer: Color(0xFFfffbff),
+          onPrimaryFixedVariant: Color(0xFF3f465c),
+          onSecondaryFixedVariant: Color(0xFF3323cc),
+          surfaceContainerLowest: Color(0xFFffffff),
+          surfaceBright: Color(0xFFf7f9fb),
+          primaryFixed:Color(0xFFdae2fd) ,
+          onErrorContainer: Color(0xFF93000a),
+          outlineVariant: Color(0xFFc6c6cd),
+          background: Color(0xFFf7f9fb),
+          secondaryFixed: Color(0xFFe2dfff),
+          surfaceVariant: Color(0xFFe0e3e5),
+          onTertiary: Color(0xFFffffff) ,
+          secondaryContainer: Color(0xFF645efb) ,
+          surfaceTint: Color(0xFF565e74) ,
+          onSecondaryFixed: Color(0xFF0f0069) ,
+          onTertiaryFixedVariant: Color(0xFF005236) ,
+          outline: Color(0xFF76777d),
+          inversePrimary: Color(0xFFbec6e0),
+          onPrimaryContainer: Color(0xFF7c839b),
+          surfaceContainerLow: Color(0xFFf2f4f6) ,
+          surfaceContainer: Color(0xFFeceef0) ,
+          tertiaryFixedDim: Color(0xFF4edea3) 
+          )
       ),
       home: const MyHomePage(title: 'Flutter Demo Home Page'),
     );
@@ -72,53 +120,44 @@ class _MyHomePageState extends State<MyHomePage> {
 
   @override
   Widget build(BuildContext context) {
-    // This method is rerun every time setState is called, for instance as done
-    // by the _incrementCounter method above.
-    //
-    // The Flutter framework has been optimized to make rerunning build methods
-    // fast, so that you can just rebuild anything that needs updating rather
-    // than having to individually change instances of widgets.
     return Scaffold(
-      appBar: AppBar(
-        // TRY THIS: Try changing the color here to a specific color (to
-        // Colors.amber, perhaps?) and trigger a hot reload to see the AppBar
-        // change color while the other colors stay the same.
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        // Here we take the value from the MyHomePage object that was created by
-        // the App.build method, and use it to set our appbar title.
-        title: Text(widget.title),
-      ),
-      body: Center(
-        // Center is a layout widget. It takes a single child and positions it
-        // in the middle of the parent.
+      appBar: AppBar(title: const Text('Home')),
+      body: SingleChildScrollView(
         child: Column(
-          // Column is also a layout widget. It takes a list of children and
-          // arranges them vertically. By default, it sizes itself to fit its
-          // children horizontally, and tries to be as tall as its parent.
-          //
-          // Column has various properties to control how it sizes itself and
-          // how it positions its children. Here we use mainAxisAlignment to
-          // center the children vertically; the main axis here is the vertical
-          // axis because Columns are vertical (the cross axis would be
-          // horizontal).
-          //
-          // TRY THIS: Invoke "debug painting" (choose the "Toggle Debug Paint"
-          // action in the IDE, or press "p" in the console), to see the
-          // wireframe for each widget.
-          mainAxisAlignment: .center,
           children: [
-            const Text('You have pushed the button this many times:'),
-            Text(
-              '$_counter',
-              style: Theme.of(context).textTheme.headlineMedium,
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Container(
+                child: Column(
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(child: Column(
+                          children: [
+                            Text("Evènements à venir"),
+                            Text("Découvrez et participez aux sessions en temps réel organisées sur l'ensemble du réseau. Réservez votre place avant qu'il n'y en ait plus.")
+                            
+                          ],
+                        ) )
+                      ],
+                    ),
+                  ],
+                ),
+              ),
             ),
+            Padding(
+              padding: EdgeInsets.all(16.0),
+              child: Row(
+                children: [
+                  Column(
+
+                  ),
+                  ElevatedButton(onPressed: (){}, child: Text('Creer'))
+                ],
+              ),
+            )
           ],
         ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
-        tooltip: 'Increment',
-        child: const Icon(Icons.add),
       ),
     );
   }
