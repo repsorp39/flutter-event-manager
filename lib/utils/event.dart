@@ -7,13 +7,11 @@ class EventUtils {
   static final _auth = FirebaseAuth.instance;
   static final _collection = _db.collection('events');
 
-  //Créer un évènement
   static Future<void> createEvent({
     required String title,
     required String eventDate,
   }) async {
     try {
-      // Vérifie qu'un utilisateur est connecté
       final user = _auth.currentUser;
       if (user == null) throw Exception('Vous devez être connecté.');
 
@@ -32,11 +30,10 @@ class EventUtils {
     }
   }
 
-  // Lister tous les évènements
   static Stream<List<EventModel>> listEvents() {
     return _collection
-        .orderBy('eventDate') // le plus récent d'abord
-        .snapshots() // on écoute en temps réel sur la collection
+        .orderBy('eventDate')
+        .snapshots()
         .map(
           (snapshot) => snapshot.docs
               .map((doc) => EventModel.fromMap(doc.id, doc.data()))

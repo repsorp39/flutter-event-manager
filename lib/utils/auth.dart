@@ -6,7 +6,6 @@ class AuthUtils {
   static final _auth = FirebaseAuth.instance;
   static final _db = FirebaseFirestore.instance;
 
-  // Register a new user
   static Future<UserModel?> register({
     required String email,
     required String password,
@@ -45,9 +44,7 @@ class AuthUtils {
     }
   }
 
-  // Logout
   static Future<void> logout() => _auth.signOut();
 
-  // Get current user
   static User? get currentUser => _auth.currentUser;
 }
