@@ -128,10 +128,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [
-              Color(0xFFE8EEF3),
-              Color(0xFFDDE5EC),
-            ],
+            colors: [Color(0xFFE8EEF3), Color(0xFFDDE5EC)],
           ),
         ),
         child: Center(
@@ -168,22 +165,17 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                 style: TextStyle(
                                   fontSize: headerFontSize,
                                   fontWeight: FontWeight.bold,
-                                  color: const Color.fromARGB(255, 118, 55, 163),
+                                  color: const Color.fromARGB(
+                                    255,
+                                    118,
+                                    55,
+                                    163,
+                                  ),
                                 ),
                               ),
                             ],
                           ),
                         ),
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(14),
-                          child: Image.asset(
-                            'assets/images/event_manager_13.jpg',
-                            height: 240,
-                            width: double.infinity,
-                            fit: BoxFit.cover,
-                          ),
-                        ),
-
                         const SizedBox(height: 10),
                         Text(
                           "Créer un compte",
@@ -256,8 +248,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             fillColor: const Color(0xFFF9FBFD),
                           ),
                           items: const [
-                            DropdownMenuItem(value: 'Homme', child: Text('Homme')),
-                            DropdownMenuItem(value: 'Femme', child: Text('Femme')),
+                            DropdownMenuItem(
+                              value: 'Homme',
+                              child: Text('Homme'),
+                            ),
+                            DropdownMenuItem(
+                              value: 'Femme',
+                              child: Text('Femme'),
+                            ),
                           ],
                           onChanged: (value) {
                             if (value == null) return;
@@ -322,7 +320,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           child: ElevatedButton(
                             onPressed: _isLoading ? null : _submit,
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color.fromARGB(255, 118, 55, 163),
+                              backgroundColor: const Color.fromARGB(
+                                255,
+                                118,
+                                55,
+                                163,
+                              ),
                               foregroundColor: Colors.white,
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(08),
@@ -365,7 +368,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: footerFontSize,
-                                  color: const Color.fromARGB(255, 118, 55, 163),
+                                  color: const Color.fromARGB(
+                                    255,
+                                    118,
+                                    55,
+                                    163,
+                                  ),
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
@@ -373,7 +381,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           ],
                         ),
                       ],
-                  
                     ),
                   ),
                 ),

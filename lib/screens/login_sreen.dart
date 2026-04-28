@@ -54,7 +54,9 @@ class _LoginScreenState extends State<LoginScreen> {
       if (user == null) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text("Utilisateur introuvable ou informations incorrectes."),
+            content: Text(
+              "Utilisateur introuvable ou informations incorrectes.",
+            ),
             backgroundColor: Colors.redAccent,
           ),
         );
@@ -67,7 +69,6 @@ class _LoginScreenState extends State<LoginScreen> {
           backgroundColor: const Color(0xFF5E8C6A),
         ),
       );
-      
     } on FirebaseAuthException catch (e) {
       if (!mounted) return;
       String message = "Erreur d'authentification.";
@@ -82,10 +83,7 @@ class _LoginScreenState extends State<LoginScreen> {
       }
 
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(message),
-          backgroundColor: Colors.redAccent,
-        ),
+        SnackBar(content: Text(message), backgroundColor: Colors.redAccent),
       );
     } catch (e) {
       if (!mounted) return;
@@ -147,10 +145,7 @@ class _LoginScreenState extends State<LoginScreen> {
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [
-              Color(0xFFE8EEF3),
-              Color(0xFFDDE5EC),
-            ],
+            colors: [Color(0xFFE8EEF3), Color(0xFFDDE5EC)],
           ),
         ),
         child: SafeArea(
@@ -164,7 +159,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(18),
                   ),
-                  
+
                   child: Padding(
                     padding: const EdgeInsets.all(28),
                     child: Form(
@@ -174,235 +169,249 @@ class _LoginScreenState extends State<LoginScreen> {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           const SizedBox(height: 14),
-                        FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              const Icon(
-                                Icons.event_available_rounded,
-                                size: 40,
-                                color: Color.fromARGB(255, 118, 55, 163),
+                          FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                const Icon(
+                                  Icons.event_available_rounded,
+                                  size: 40,
+                                  color: Color.fromARGB(255, 118, 55, 163),
+                                ),
+                                const SizedBox(width: 10),
+                                Text(
+                                  "Bon retour sur EventManager",
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    fontSize: headerFontSize,
+                                    fontWeight: FontWeight.bold,
+                                    color: const Color.fromARGB(
+                                      255,
+                                      118,
+                                      55,
+                                      163,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(height: 10),
+                          Text(
+                            "Connexion",
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontSize: titleFontSize,
+                              fontWeight: FontWeight.bold,
+                              color: const Color(0xFF3B4A5A),
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          Text(
+                            "Connectez-vous pour gérer vos événements.",
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontSize: bodyFontSize,
+                              color: const Color.fromARGB(255, 118, 55, 163),
+                            ),
+                          ),
+                          const SizedBox(height: 32),
+                          const Align(
+                            alignment: Alignment.centerLeft,
+                            child: Text("Adresse e-mail"),
+                          ),
+                          const SizedBox(height: 8),
+                          TextFormField(
+                            controller: _emailController,
+                            decoration: InputDecoration(
+                              hintText: "Entrez votre e-mail",
+                              prefixIcon: const Icon(Icons.email_outlined),
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(08),
                               ),
-                              const SizedBox(width: 10),
-                              Text(
-                                "Bon retour sur EventManager",
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                  fontSize: headerFontSize,
-                                  fontWeight: FontWeight.bold,
-                                  color: const Color.fromARGB(255, 118, 55, 163),
+                              contentPadding: const EdgeInsets.symmetric(
+                                horizontal: 16,
+                                vertical: 12,
+                              ),
+                              filled: true,
+                              fillColor: const Color(0xFFF9FBFD),
+                            ),
+                            validator: (value) {
+                              if (value == null || value.trim().isEmpty) {
+                                return "L'e-mail est obligatoire.";
+                              }
+                              final email = value.trim();
+                              if (!email.contains('@') ||
+                                  !email.contains('.')) {
+                                return "Veuillez entrer un e-mail valide.";
+                              }
+                              return null;
+                            },
+                          ),
+                          const SizedBox(height: 20),
+                          const Align(
+                            alignment: Alignment.centerLeft,
+                            child: Text("Mot de passe"),
+                          ),
+                          const SizedBox(height: 8),
+                          TextFormField(
+                            controller: _passwordController,
+                            obscureText: true,
+                            decoration: InputDecoration(
+                              hintText: "Entrez votre mot de passe",
+                              prefixIcon: const Icon(Icons.lock_outline),
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(08),
+                              ),
+                              contentPadding: const EdgeInsets.symmetric(
+                                horizontal: 16,
+                                vertical: 12,
+                              ),
+                              filled: true,
+                              fillColor: const Color(0xFFF9FBFD),
+                            ),
+                            validator: (value) {
+                              if (value == null || value.isEmpty) {
+                                return "Le mot de passe est obligatoire.";
+                              }
+                              if (value.length < 6) {
+                                return "Minimum 6 caractères.";
+                              }
+                              return null;
+                            },
+                          ),
+                          const SizedBox(height: 16),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: FittedBox(
+                                  alignment: Alignment.centerLeft,
+                                  fit: BoxFit.scaleDown,
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Checkbox(
+                                        value: _rememberMe,
+                                        visualDensity: VisualDensity.compact,
+                                        onChanged: (value) {
+                                          setState(() {
+                                            _rememberMe = value ?? false;
+                                          });
+                                        },
+                                      ),
+                                      Text(
+                                        "Se souvenir de moi",
+                                        style: TextStyle(
+                                          fontSize: footerFontSize,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: TextButton(
+                                  style: TextButton.styleFrom(
+                                    padding: EdgeInsets.zero,
+                                    minimumSize: Size.zero,
+                                    tapTargetSize:
+                                        MaterialTapTargetSize.shrinkWrap,
+                                  ),
+                                  onPressed: () {},
+                                  child: Text(
+                                    "Mot de passe oublié ?",
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(
+                                      fontSize: footerFontSize,
+                                      color: const Color.fromARGB(
+                                        255,
+                                        118,
+                                        55,
+                                        163,
+                                      ),
+                                    ),
+                                  ),
                                 ),
                               ),
                             ],
                           ),
-                        ),
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(14),
-                          child: Image.asset(
-                            'assets/images/event_manager_13.jpg',
-                            height: 240,
+                          const SizedBox(height: 24),
+                          SizedBox(
                             width: double.infinity,
-                            fit: BoxFit.cover,
-                          ),
-                        ),
-                       
-                        const SizedBox(height: 10),
-                        Text(
-                          "Connexion",
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: titleFontSize,
-                            fontWeight: FontWeight.bold,
-                            color: const Color(0xFF3B4A5A),
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          "Connectez-vous pour gérer vos événements.",
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: bodyFontSize,
-                            color: const Color.fromARGB(255, 118, 55, 163),
-                          ),
-                        ),
-                        const SizedBox(height: 32),
-                        const Align(
-                          alignment: Alignment.centerLeft,
-                          child: Text("Adresse e-mail"),
-                        ),
-                        const SizedBox(height: 8),
-                        TextFormField(
-                          controller: _emailController,
-                          decoration: InputDecoration(
-                            hintText: "Entrez votre e-mail",
-                            prefixIcon: const Icon(Icons.email_outlined),
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(08),
-                            ),
-                            contentPadding: const EdgeInsets.symmetric(
-                              horizontal: 16,
-                              vertical: 12,
-                            ),
-                            filled: true,
-                            fillColor: const Color(0xFFF9FBFD),
-                          ),
-                          validator: (value) {
-                            if (value == null || value.trim().isEmpty) {
-                              return "L'e-mail est obligatoire.";
-                            }
-                            final email = value.trim();
-                            if (!email.contains('@') || !email.contains('.')) {
-                              return "Veuillez entrer un e-mail valide.";
-                            }
-                            return null;
-                          },
-                        ),
-                        const SizedBox(height: 20),
-                        const Align(
-                          alignment: Alignment.centerLeft,
-                          child: Text("Mot de passe"),
-                        ),
-                        const SizedBox(height: 8),
-                        TextFormField(
-                          controller: _passwordController,
-                          obscureText: true,
-                          decoration: InputDecoration(
-                            hintText: "Entrez votre mot de passe",
-                            prefixIcon: const Icon(Icons.lock_outline),
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(08),
-                            ),
-                            contentPadding: const EdgeInsets.symmetric(
-                              horizontal: 16,
-                              vertical: 12,
-                            ),
-                            filled: true,
-                            fillColor: const Color(0xFFF9FBFD),
-                          ),
-                          validator: (value) {
-                            if (value == null || value.isEmpty) {
-                              return "Le mot de passe est obligatoire.";
-                            }
-                            if (value.length < 6) {
-                              return "Minimum 6 caractères.";
-                            }
-                            return null;
-                          },
-                        ),
-                        const SizedBox(height: 16),
-                        Row(
-                          children: [
-                            Expanded(
-                              child: FittedBox(
-                                alignment: Alignment.centerLeft,
-                                fit: BoxFit.scaleDown,
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Checkbox(
-                                      value: _rememberMe,
-                                      visualDensity: VisualDensity.compact,
-                                      onChanged: (value) {
-                                        setState(() {
-                                          _rememberMe = value ?? false;
-                                        });
-                                      },
-                                    ),
-                                    Text(
-                                      "Se souvenir de moi",
-                                      style: TextStyle(fontSize: footerFontSize),
-                                    ),
-                                  ],
+                            height: 50,
+                            child: ElevatedButton(
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: const Color.fromARGB(
+                                  255,
+                                  118,
+                                  55,
+                                  163,
+                                ),
+                                foregroundColor: Colors.white,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(10),
                                 ),
                               ),
+                              onPressed: _isLoading ? null : _login,
+                              child: _isLoading
+                                  ? const SizedBox(
+                                      width: 22,
+                                      height: 22,
+                                      child: CircularProgressIndicator(
+                                        strokeWidth: 2.4,
+                                        color: Colors.white,
+                                      ),
+                                    )
+                                  : Text(
+                                      "Se connecter",
+                                      style: TextStyle(
+                                        fontSize: bodyFontSize,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
                             ),
-                            const SizedBox(width: 8),
-                            FittedBox(
-                              fit: BoxFit.scaleDown,
-                              child: TextButton(
-                                style: TextButton.styleFrom(
-                                  padding: EdgeInsets.zero,
-                                  minimumSize: Size.zero,
-                                  tapTargetSize:
-                                      MaterialTapTargetSize.shrinkWrap,
-                                ),
-                                onPressed: () {},
+                          ),
+                          const SizedBox(height: 24),
+                          Wrap(
+                            alignment: WrapAlignment.center,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            spacing: 4,
+                            children: [
+                              Text(
+                                "Vous n'avez pas de compte ?",
+                                textAlign: TextAlign.center,
+                                style: TextStyle(fontSize: footerFontSize),
+                              ),
+                              TextButton(
+                                onPressed: () {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) =>
+                                          const RegisterScreen(),
+                                    ),
+                                  );
+                                },
                                 child: Text(
-                                  "Mot de passe oublié ?",
+                                  "Créer un compte",
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
                                     fontSize: footerFontSize,
-                                    color: const Color.fromARGB(255, 118, 55, 163),
+                                    color: const Color.fromARGB(
+                                      255,
+                                      118,
+                                      55,
+                                      163,
+                                    ),
+                                    fontWeight: FontWeight.bold,
                                   ),
                                 ),
                               ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 24),
-                        SizedBox(
-                          width: double.infinity,
-                          height: 50,
-                          child: ElevatedButton(
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color.fromARGB(255, 118, 55, 163),
-                              foregroundColor: Colors.white,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(10),
-                              ),
-                            ),
-                            onPressed: _isLoading ? null : _login,
-                            child: _isLoading
-                                ? const SizedBox(
-                                    width: 22,
-                                    height: 22,
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 2.4,
-                                      color: Colors.white,
-                                    ),
-                                  )
-                                : Text(
-                                    "Se connecter",
-                                    style: TextStyle(
-                                      fontSize: bodyFontSize,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
+                            ],
                           ),
-                        ),
-                        const SizedBox(height: 24),
-                        Wrap(
-                          alignment: WrapAlignment.center,
-                          crossAxisAlignment: WrapCrossAlignment.center,
-                          spacing: 4,
-                          children: [
-                            Text(
-                              "Vous n'avez pas de compte ?",
-                              textAlign: TextAlign.center,
-                              style: TextStyle(fontSize: footerFontSize),
-                            ),
-                            TextButton(
-                              onPressed: () {
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) => const RegisterScreen(),
-                                  ),
-                                );
-                              },
-                              child: Text(
-                                "Créer un compte",
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                  fontSize: footerFontSize,
-                                  color: const Color.fromARGB(255, 118, 55, 163),
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
                         ],
                       ),
                     ),
