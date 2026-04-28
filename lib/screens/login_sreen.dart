@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:event_manager/screens/register_screen.dart';
-import 'package:event_manager/shared/main_shell.dart'; // import de MainShell
+import 'package:event_manager/shared/main_shell.dart';
 import 'package:event_manager/utils/auth.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
@@ -34,7 +34,7 @@ class _LoginScreenState extends State<LoginScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text("Veuillez corriger les champs avant de continuer."),
-          backgroundColor: Colors.red,
+          backgroundColor: Color(0xFF1976D2),
         ),
       );
       return;
@@ -58,7 +58,7 @@ class _LoginScreenState extends State<LoginScreen> {
             content: Text(
               "Utilisateur introuvable ou informations incorrectes.",
             ),
-            backgroundColor: Colors.black,
+            backgroundColor: Color(0xFF546E7A),
           ),
         );
         return;
@@ -67,7 +67,7 @@ class _LoginScreenState extends State<LoginScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text("Connexion réussie. Bienvenue !"),
-          backgroundColor: Colors.lightGreen,
+          backgroundColor: Color(0xFF1976D2),
         ),
       );
 
@@ -89,14 +89,14 @@ class _LoginScreenState extends State<LoginScreen> {
       }
 
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(message), backgroundColor: Colors.black),
+        SnackBar(content: Text(message), backgroundColor: Color(0xFF546E7A)),
       );
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text("Une erreur est survenue: $e"),
-          backgroundColor: Colors.black,
+          backgroundColor: Color(0xFF546E7A),
         ),
       );
     } finally {
@@ -151,7 +151,7 @@ class _LoginScreenState extends State<LoginScreen> {
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [Colors.white, Color(0xFFF0F0F0)],
+            colors: [Color(0xFFF5F7FA), Color(0xFFE8ECF1)],
           ),
         ),
         child: SafeArea(
@@ -161,9 +161,9 @@ class _LoginScreenState extends State<LoginScreen> {
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 500),
                 child: Card(
-                  elevation: 6,
+                  elevation: 8,
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(18),
+                    borderRadius: BorderRadius.circular(20),
                   ),
                   color: Colors.white,
                   child: Padding(
@@ -183,7 +183,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                 const Icon(
                                   Icons.event_available_rounded,
                                   size: 40,
-                                  color: Colors.black,
+                                  color: Color(0xFF1976D2),
                                 ),
                                 const SizedBox(width: 10),
                                 Text(
@@ -192,7 +192,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                   style: TextStyle(
                                     fontSize: headerFontSize,
                                     fontWeight: FontWeight.bold,
-                                    color: Colors.black,
+                                    color: Color(0xFF1A237E),
                                   ),
                                 ),
                               ],
@@ -205,7 +205,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             style: TextStyle(
                               fontSize: titleFontSize,
                               fontWeight: FontWeight.bold,
-                              color: Colors.black87,
+                              color: Color(0xFF1976D2),
                             ),
                           ),
                           const SizedBox(height: 8),
@@ -214,7 +214,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               fontSize: bodyFontSize,
-                              color: Colors.black54,
+                              color: Color(0xFF546E7A),
                             ),
                           ),
                           const SizedBox(height: 32),
@@ -222,7 +222,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             alignment: Alignment.centerLeft,
                             child: Text(
                               "Adresse e-mail",
-                              style: TextStyle(color: Colors.black87),
+                              style: TextStyle(color: Color(0xFF37474F)),
                             ),
                           ),
                           const SizedBox(height: 8),
@@ -232,24 +232,25 @@ class _LoginScreenState extends State<LoginScreen> {
                               hintText: "Entrez votre e-mail",
                               prefixIcon: const Icon(
                                 Icons.email_outlined,
-                                color: Colors.black54,
+                                color: Color(0xFF1976D2),
                               ),
                               border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(08),
+                                borderRadius: BorderRadius.circular(12),
                                 borderSide: const BorderSide(
-                                  color: Colors.black,
+                                  color: Color(0xFFB0BEC5),
                                 ),
                               ),
                               enabledBorder: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(08),
+                                borderRadius: BorderRadius.circular(12),
                                 borderSide: const BorderSide(
-                                  color: Colors.black26,
+                                  color: Color(0xFFB0BEC5),
                                 ),
                               ),
                               focusedBorder: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(08),
+                                borderRadius: BorderRadius.circular(12),
                                 borderSide: const BorderSide(
-                                  color: Colors.black,
+                                  color: Color(0xFF1976D2),
+                                  width: 2,
                                 ),
                               ),
                               contentPadding: const EdgeInsets.symmetric(
@@ -257,7 +258,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                 vertical: 12,
                               ),
                               filled: true,
-                              fillColor: Colors.white,
+                              fillColor: Color(0xFFF8F9FA),
                             ),
                             validator: (value) {
                               if (value == null || value.trim().isEmpty) {
@@ -276,7 +277,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             alignment: Alignment.centerLeft,
                             child: Text(
                               "Mot de passe",
-                              style: TextStyle(color: Colors.black87),
+                              style: TextStyle(color: Color(0xFF37474F)),
                             ),
                           ),
                           const SizedBox(height: 8),
@@ -287,24 +288,25 @@ class _LoginScreenState extends State<LoginScreen> {
                               hintText: "Entrez votre mot de passe",
                               prefixIcon: const Icon(
                                 Icons.lock_outline,
-                                color: Colors.black54,
+                                color: Color(0xFF1976D2),
                               ),
                               border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(08),
+                                borderRadius: BorderRadius.circular(12),
                                 borderSide: const BorderSide(
-                                  color: Colors.black,
+                                  color: Color(0xFFB0BEC5),
                                 ),
                               ),
                               enabledBorder: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(08),
+                                borderRadius: BorderRadius.circular(12),
                                 borderSide: const BorderSide(
-                                  color: Colors.black26,
+                                  color: Color(0xFFB0BEC5),
                                 ),
                               ),
                               focusedBorder: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(08),
+                                borderRadius: BorderRadius.circular(12),
                                 borderSide: const BorderSide(
-                                  color: Colors.black,
+                                  color: Color(0xFF1976D2),
+                                  width: 2,
                                 ),
                               ),
                               contentPadding: const EdgeInsets.symmetric(
@@ -312,7 +314,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                 vertical: 12,
                               ),
                               filled: true,
-                              fillColor: Colors.white,
+                              fillColor: Color(0xFFF8F9FA),
                             ),
                             validator: (value) {
                               if (value == null || value.isEmpty) {
@@ -327,34 +329,6 @@ class _LoginScreenState extends State<LoginScreen> {
                           const SizedBox(height: 16),
                           Row(
                             children: [
-                              Expanded(
-                                child: FittedBox(
-                                  alignment: Alignment.centerLeft,
-                                  fit: BoxFit.scaleDown,
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      Checkbox(
-                                        value: _rememberMe,
-                                        visualDensity: VisualDensity.compact,
-                                        onChanged: (value) {
-                                          setState(() {
-                                            _rememberMe = value ?? false;
-                                          });
-                                        },
-                                      ),
-                                      Text(
-                                        "Se souvenir de moi",
-                                        style: TextStyle(
-                                          fontSize: footerFontSize,
-                                          color: Colors.black87,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(width: 8),
                               FittedBox(
                                 fit: BoxFit.scaleDown,
                                 child: TextButton(
@@ -370,7 +344,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                     textAlign: TextAlign.center,
                                     style: TextStyle(
                                       fontSize: footerFontSize,
-                                      color: Colors.black,
+                                      color: Color(0xFF1976D2),
                                       fontWeight: FontWeight.w500,
                                     ),
                                   ),
@@ -384,11 +358,12 @@ class _LoginScreenState extends State<LoginScreen> {
                             height: 50,
                             child: ElevatedButton(
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: Colors.black,
+                                backgroundColor: Color(0xFF1976D2),
                                 foregroundColor: Colors.white,
                                 shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(10),
+                                  borderRadius: BorderRadius.circular(12),
                                 ),
+                                elevation: 2,
                               ),
                               onPressed: _isLoading ? null : _login,
                               child: _isLoading
@@ -420,7 +395,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: footerFontSize,
-                                  color: Colors.black87,
+                                  color: Color(0xFF546E7A),
                                 ),
                               ),
                               TextButton(
@@ -438,7 +413,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
                                     fontSize: footerFontSize,
-                                    color: Colors.black,
+                                    color: Color(0xFF1976D2),
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),

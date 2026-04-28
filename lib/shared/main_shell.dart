@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../screens/with_nav/create_event.dart';
-import '../screens/home_screen.dart'; // Ajout de l'import
+import '../screens/home_screen.dart';
 
 class MainShell extends StatefulWidget {
   const MainShell({super.key});
@@ -14,9 +14,19 @@ class _MainShellState extends State<MainShell> {
 
   final List<Widget> _pages = [
     const HomeScreen(),
-    const Center(child: Text('📅 My Events', style: TextStyle(fontSize: 24))),
+    const Center(
+      child: Text(
+        '📅 Mes Événements',
+        style: TextStyle(fontSize: 24, color: Color(0xFF546E7A)),
+      ),
+    ),
     const CreateEventScreen(),
-    const Center(child: Text('👤 Profile', style: TextStyle(fontSize: 24))),
+    const Center(
+      child: Text(
+        '👤 Profil',
+        style: TextStyle(fontSize: 24, color: Color(0xFF546E7A)),
+      ),
+    ),
   ];
 
   void _onItemTapped(int index) {
@@ -32,14 +42,14 @@ class _MainShellState extends State<MainShell> {
         title: const Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.event, color: Colors.black),
+            Icon(Icons.event, color: Color(0xFF1976D2)),
             SizedBox(width: 8),
             Text(
               'Event Sync',
               style: TextStyle(
                 fontWeight: FontWeight.bold,
                 fontSize: 22,
-                color: Colors.black87,
+                color: Color(0xFF1A237E),
               ),
             ),
           ],
@@ -47,13 +57,13 @@ class _MainShellState extends State<MainShell> {
         backgroundColor: Colors.white,
         surfaceTintColor: Colors.transparent,
         foregroundColor: Colors.black,
-        elevation: 2.0,
+        elevation: 2,
         actions: [
           IconButton(
             icon: const Icon(
               Icons.account_circle,
               size: 30,
-              color: Colors.black87,
+              color: Color(0xFF1976D2),
             ),
             onPressed: () {},
           ),
@@ -63,32 +73,38 @@ class _MainShellState extends State<MainShell> {
       body: _pages[_selectedIndex],
       bottomNavigationBar: BottomNavigationBar(
         type: BottomNavigationBarType.fixed,
+        backgroundColor: Colors.white,
+        elevation: 8,
         items: const <BottomNavigationBarItem>[
           BottomNavigationBarItem(
             icon: Icon(Icons.explore_outlined),
             activeIcon: Icon(Icons.explore),
-            label: 'Discover',
+            label: 'Découvrir',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.calendar_today_outlined),
             activeIcon: Icon(Icons.calendar_today),
-            label: 'My Events',
+            label: 'Mes Événements',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.add_box_outlined, size: 28),
             activeIcon: Icon(Icons.add_box, size: 28),
-            label: 'Create',
+            label: 'Créer',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.account_circle_outlined),
             activeIcon: Icon(Icons.account_circle),
-            label: 'Profile',
+            label: 'Profil',
           ),
         ],
         currentIndex: _selectedIndex,
-        selectedItemColor: Colors.black,
-        unselectedItemColor: Colors.blueGrey,
-        selectedLabelStyle: const TextStyle(fontWeight: FontWeight.bold),
+        selectedItemColor: const Color(0xFF1976D2),
+        unselectedItemColor: const Color(0xFF90A4AE),
+        selectedLabelStyle: const TextStyle(
+          fontWeight: FontWeight.bold,
+          fontSize: 12,
+        ),
+        unselectedLabelStyle: const TextStyle(fontSize: 12),
         onTap: _onItemTapped,
       ),
     );

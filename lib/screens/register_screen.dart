@@ -62,7 +62,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text("Impossible de créer le compte."),
-            backgroundColor: Colors.black,
+            backgroundColor: Color(0xFF546E7A),
           ),
         );
         return;
@@ -71,14 +71,17 @@ class _RegisterScreenState extends State<RegisterScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text("Compte créé avec succès."),
-          backgroundColor: Colors.black,
+          backgroundColor: Color(0xFF1976D2),
         ),
       );
       Navigator.pop(context);
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("Erreur: $e"), backgroundColor: Colors.black),
+        SnackBar(
+          content: Text("Erreur: $e"),
+          backgroundColor: Color(0xFF546E7A),
+        ),
       );
     } finally {
       if (mounted) {
@@ -125,7 +128,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [Colors.white, Color(0xFFF0F0F0)],
+            colors: [Color(0xFFF5F7FA), Color(0xFFE8ECF1)],
           ),
         ),
         child: Center(
@@ -134,9 +137,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 500),
               child: Card(
-                elevation: 6,
+                elevation: 8,
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(18),
+                  borderRadius: BorderRadius.circular(20),
                 ),
                 color: Colors.white,
                 child: Padding(
@@ -155,7 +158,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               const Icon(
                                 Icons.event_available_rounded,
                                 size: 40,
-                                color: Colors.black,
+                                color: Color(0xFF1976D2),
                               ),
                               const SizedBox(width: 10),
                               Text(
@@ -164,7 +167,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                 style: TextStyle(
                                   fontSize: headerFontSize,
                                   fontWeight: FontWeight.bold,
-                                  color: Colors.black,
+                                  color: Color(0xFF1A237E),
                                 ),
                               ),
                             ],
@@ -177,7 +180,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           style: TextStyle(
                             fontSize: titleFontSize,
                             fontWeight: FontWeight.bold,
-                            color: Colors.black87,
+                            color: Color(0xFF1976D2),
                           ),
                         ),
                         const SizedBox(height: 8),
@@ -186,7 +189,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: bodyFontSize,
-                            color: Colors.black54,
+                            color: Color(0xFF546E7A),
                           ),
                         ),
                         const SizedBox(height: 26),
@@ -195,27 +198,34 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           textInputAction: TextInputAction.next,
                           decoration: InputDecoration(
                             labelText: "Nom",
-                            labelStyle: const TextStyle(color: Colors.black54),
+                            labelStyle: const TextStyle(
+                              color: Color(0xFF546E7A),
+                            ),
                             prefixIcon: const Icon(
                               Icons.person_outline,
-                              color: Colors.black54,
+                              color: Color(0xFF1976D2),
                             ),
                             border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(08),
-                              borderSide: const BorderSide(color: Colors.black),
+                              borderRadius: BorderRadius.circular(12),
+                              borderSide: const BorderSide(
+                                color: Color(0xFFB0BEC5),
+                              ),
                             ),
                             enabledBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(08),
+                              borderRadius: BorderRadius.circular(12),
                               borderSide: const BorderSide(
-                                color: Colors.black26,
+                                color: Color(0xFFB0BEC5),
                               ),
                             ),
                             focusedBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(08),
-                              borderSide: const BorderSide(color: Colors.black),
+                              borderRadius: BorderRadius.circular(12),
+                              borderSide: const BorderSide(
+                                color: Color(0xFF1976D2),
+                                width: 2,
+                              ),
                             ),
                             filled: true,
-                            fillColor: Colors.white,
+                            fillColor: Color(0xFFF8F9FA),
                           ),
                           validator: (value) {
                             if (value == null || value.trim().isEmpty) {
@@ -230,27 +240,34 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           textInputAction: TextInputAction.next,
                           decoration: InputDecoration(
                             labelText: "Prénom",
-                            labelStyle: const TextStyle(color: Colors.black54),
+                            labelStyle: const TextStyle(
+                              color: Color(0xFF546E7A),
+                            ),
                             prefixIcon: const Icon(
                               Icons.badge_outlined,
-                              color: Colors.black54,
+                              color: Color(0xFF1976D2),
                             ),
                             border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(08),
-                              borderSide: const BorderSide(color: Colors.black),
+                              borderRadius: BorderRadius.circular(12),
+                              borderSide: const BorderSide(
+                                color: Color(0xFFB0BEC5),
+                              ),
                             ),
                             enabledBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(08),
+                              borderRadius: BorderRadius.circular(12),
                               borderSide: const BorderSide(
-                                color: Colors.black26,
+                                color: Color(0xFFB0BEC5),
                               ),
                             ),
                             focusedBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(08),
-                              borderSide: const BorderSide(color: Colors.black),
+                              borderRadius: BorderRadius.circular(12),
+                              borderSide: const BorderSide(
+                                color: Color(0xFF1976D2),
+                                width: 2,
+                              ),
                             ),
                             filled: true,
-                            fillColor: Colors.white,
+                            fillColor: Color(0xFFF8F9FA),
                           ),
                           validator: (value) {
                             if (value == null || value.trim().isEmpty) {
@@ -264,27 +281,34 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           value: _gender,
                           decoration: InputDecoration(
                             labelText: "Genre",
-                            labelStyle: const TextStyle(color: Colors.black54),
+                            labelStyle: const TextStyle(
+                              color: Color(0xFF546E7A),
+                            ),
                             prefixIcon: const Icon(
                               Icons.wc_outlined,
-                              color: Colors.black54,
+                              color: Color(0xFF1976D2),
                             ),
                             border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(08),
-                              borderSide: const BorderSide(color: Colors.black),
+                              borderRadius: BorderRadius.circular(12),
+                              borderSide: const BorderSide(
+                                color: Color(0xFFB0BEC5),
+                              ),
                             ),
                             enabledBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(08),
+                              borderRadius: BorderRadius.circular(12),
                               borderSide: const BorderSide(
-                                color: Colors.black26,
+                                color: Color(0xFFB0BEC5),
                               ),
                             ),
                             focusedBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(08),
-                              borderSide: const BorderSide(color: Colors.black),
+                              borderRadius: BorderRadius.circular(12),
+                              borderSide: const BorderSide(
+                                color: Color(0xFF1976D2),
+                                width: 2,
+                              ),
                             ),
                             filled: true,
-                            fillColor: Colors.white,
+                            fillColor: Color(0xFFF8F9FA),
                           ),
                           items: const [
                             DropdownMenuItem(
@@ -310,27 +334,34 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           textInputAction: TextInputAction.next,
                           decoration: InputDecoration(
                             labelText: "Adresse e-mail",
-                            labelStyle: const TextStyle(color: Colors.black54),
+                            labelStyle: const TextStyle(
+                              color: Color(0xFF546E7A),
+                            ),
                             prefixIcon: const Icon(
                               Icons.email_outlined,
-                              color: Colors.black54,
+                              color: Color(0xFF1976D2),
                             ),
                             border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(08),
-                              borderSide: const BorderSide(color: Colors.black),
+                              borderRadius: BorderRadius.circular(12),
+                              borderSide: const BorderSide(
+                                color: Color(0xFFB0BEC5),
+                              ),
                             ),
                             enabledBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(08),
+                              borderRadius: BorderRadius.circular(12),
                               borderSide: const BorderSide(
-                                color: Colors.black26,
+                                color: Color(0xFFB0BEC5),
                               ),
                             ),
                             focusedBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(08),
-                              borderSide: const BorderSide(color: Colors.black),
+                              borderRadius: BorderRadius.circular(12),
+                              borderSide: const BorderSide(
+                                color: Color(0xFF1976D2),
+                                width: 2,
+                              ),
                             ),
                             filled: true,
-                            fillColor: Colors.white,
+                            fillColor: Color(0xFFF8F9FA),
                           ),
                           validator: (value) {
                             if (value == null || value.trim().isEmpty) {
@@ -350,27 +381,34 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           textInputAction: TextInputAction.done,
                           decoration: InputDecoration(
                             labelText: "Mot de passe",
-                            labelStyle: const TextStyle(color: Colors.black54),
+                            labelStyle: const TextStyle(
+                              color: Color(0xFF546E7A),
+                            ),
                             prefixIcon: const Icon(
                               Icons.lock_outline,
-                              color: Colors.black54,
+                              color: Color(0xFF1976D2),
                             ),
                             border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(08),
-                              borderSide: const BorderSide(color: Colors.black),
+                              borderRadius: BorderRadius.circular(12),
+                              borderSide: const BorderSide(
+                                color: Color(0xFFB0BEC5),
+                              ),
                             ),
                             enabledBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(08),
+                              borderRadius: BorderRadius.circular(12),
                               borderSide: const BorderSide(
-                                color: Colors.black26,
+                                color: Color(0xFFB0BEC5),
                               ),
                             ),
                             focusedBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(08),
-                              borderSide: const BorderSide(color: Colors.black),
+                              borderRadius: BorderRadius.circular(12),
+                              borderSide: const BorderSide(
+                                color: Color(0xFF1976D2),
+                                width: 2,
+                              ),
                             ),
                             filled: true,
-                            fillColor: Colors.white,
+                            fillColor: Color(0xFFF8F9FA),
                           ),
                           validator: (value) {
                             if (value == null || value.isEmpty) {
@@ -389,11 +427,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           child: ElevatedButton(
                             onPressed: _isLoading ? null : _submit,
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.black,
+                              backgroundColor: Color(0xFF1976D2),
                               foregroundColor: Colors.white,
                               shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(08),
+                                borderRadius: BorderRadius.circular(12),
                               ),
+                              elevation: 2,
                             ),
                             child: _isLoading
                                 ? const SizedBox(
@@ -425,7 +464,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                 fontSize: footerFontSize,
-                                color: Colors.black87,
+                                color: Color(0xFF546E7A),
                               ),
                             ),
                             TextButton(
@@ -435,7 +474,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: footerFontSize,
-                                  color: Colors.black,
+                                  color: Color(0xFF1976D2),
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
