@@ -147,7 +147,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             ),
                             SizedBox(width: 10),
                             Text(
-                              "Bienvenue à EventManager",
+                              "Bon retour sur EventManager",
                               style: TextStyle(
                                 fontSize: 24,
                                 fontWeight: FontWeight.bold,
@@ -166,7 +166,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                         ),
                        
-                        const SizedBox(height: 12),
+                        const SizedBox(height: 10),
                         const Text(
                           "Connexion",
                           style: TextStyle(

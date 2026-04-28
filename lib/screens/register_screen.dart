@@ -114,12 +114,36 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Icon(
-                          Icons.event_available_rounded,
-                          size: 48,
-                          color: Color.fromARGB(255, 118, 55, 163),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: const [
+                            Icon(
+                              Icons.event_available_rounded,
+                              size: 40,
+                              color: Color.fromARGB(255, 118, 55, 163),
+                            ),
+                            SizedBox(width: 10),
+                            Text(
+                              "Rejoignez nous sur EventManager",
+                              style: TextStyle(
+                                fontSize: 24,
+                                fontWeight: FontWeight.bold,
+                                color: Color.fromARGB(255, 118, 55, 163),
+                              ),
+                            ),
+                          ],
                         ),
-                        const SizedBox(height: 12),
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(14),
+                          child: Image.asset(
+                            'assets/images/event_manager_13.jpg',
+                            height: 240,
+                            width: double.infinity,
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                       
+                        const SizedBox(height: 10),
                         const Text(
                           "Créer un compte",
                           style: TextStyle(
@@ -297,6 +321,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           ],
                         ),
                       ],
+                  
                     ),
                   ),
                 ),
