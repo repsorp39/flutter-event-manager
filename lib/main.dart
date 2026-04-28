@@ -1,7 +1,7 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'firebase_options.dart';
-import 'shared/main_shell.dart';
+import 'screens/login_sreen.dart'; // ou tout autre écran d'accueil d'auth
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -22,7 +22,6 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
       ),
-      home: const MainShell(),
-    );
+      home: LoginScreen(), // On remet l'écran de Login comme point d'entrée
   }
 }
