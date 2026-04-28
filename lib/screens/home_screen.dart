@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:event_manager/utils/event.dart';
 import 'package:event_manager/utils/participate.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:event_manager/screens/event_details_page.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -64,11 +65,10 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _navigateToEventDetails(Map<String, dynamic> event) {
-    // À implémenter: navigation vers la page de détails
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('Détails de "${event['title']}" - À implémenter'),
-        backgroundColor: const Color(0xFF1976D2),
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => EventDetailsPage(eventId: event['id']),
       ),
     );
   }
