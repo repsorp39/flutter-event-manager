@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../screens/with_nav/create_event.dart';
+import '../screens/home_screen.dart'; // Ajout de l'import
 
 class MainShell extends StatefulWidget {
   const MainShell({super.key});
@@ -12,7 +13,7 @@ class _MainShellState extends State<MainShell> {
   int _selectedIndex = 0;
 
   final List<Widget> _pages = [
-    const Center(child: Text('🧭 Discover', style: TextStyle(fontSize: 24))),
+    const HomeScreen(),
     const Center(child: Text('📅 My Events', style: TextStyle(fontSize: 24))),
     const CreateEventScreen(),
     const Center(child: Text('👤 Profile', style: TextStyle(fontSize: 24))),
@@ -31,11 +32,15 @@ class _MainShellState extends State<MainShell> {
         title: const Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.event, color: Colors.blue),
+            Icon(Icons.event, color: Colors.black),
             SizedBox(width: 8),
             Text(
               'Event Sync',
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 22),
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                fontSize: 22,
+                color: Colors.black87,
+              ),
             ),
           ],
         ),
@@ -45,15 +50,17 @@ class _MainShellState extends State<MainShell> {
         elevation: 2.0,
         actions: [
           IconButton(
-            icon: const Icon(Icons.account_circle, size: 30),
+            icon: const Icon(
+              Icons.account_circle,
+              size: 30,
+              color: Colors.black87,
+            ),
             onPressed: () {},
           ),
           const SizedBox(width: 8),
         ],
       ),
-
       body: _pages[_selectedIndex],
-
       bottomNavigationBar: BottomNavigationBar(
         type: BottomNavigationBarType.fixed,
         items: const <BottomNavigationBarItem>[
@@ -79,7 +86,7 @@ class _MainShellState extends State<MainShell> {
           ),
         ],
         currentIndex: _selectedIndex,
-        selectedItemColor: const Color(0xFF0F172A),
+        selectedItemColor: Colors.black,
         unselectedItemColor: Colors.blueGrey,
         selectedLabelStyle: const TextStyle(fontWeight: FontWeight.bold),
         onTap: _onItemTapped,

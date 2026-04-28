@@ -17,13 +17,12 @@ class EventUtils {
       if (user == null) throw Exception('Vous devez être connecté.');
 
       final event = EventModel(
-        id: '', 
+        id: '',
         authorId: user.uid,
         title: title,
         description: description,
         eventDate: eventDate,
       );
-
 
       await _collection.add(event.toMap());
     } on FirebaseException catch (e) {
@@ -57,5 +56,54 @@ class EventUtils {
               .map((doc) => EventModel.fromMap(doc.id, doc.data()))
               .toList(),
         );
+  }
+
+  // Nouvelle fonction qui retourne les événements avec les infos de l'auteur et des participants
+  static Stream<List<Map<String, dynamic>>> listEventsWithDetails() {
+    return _collection.orderBy('eventDate').snapshots().asyncMap((
+      snapshot,
+    ) async {
+      List<Map<String, dynamic>> eventsWithDetails = [];
+
+      for (var doc in snapshot.docs) {
+        final eventData = doc.data();
+        final eventId = doc.id;
+
+        // Récupérer les infos de l'auteur
+        final authorId = eventData['authorId'];
+        DocumentSnapshot authorDoc = await _db
+            .collection('users')
+            .doc(authorId)
+            .get();
+        final authorData = authorDoc.data() as Map<String, dynamic>;
+
+        // Récupérer la liste des participants
+        final participantsQuery = await _db
+            .collection('participations')
+            .where('eventId', isEqualTo: eventId)
+            .get();
+
+        List<String> participantsIds = [];
+        for (var partDoc in participantsQuery.docs) {
+          participantsIds.add(partDoc.data()['userId']);
+        }
+
+        // Formater comme dans le mock
+        eventsWithDetails.add({
+          'id': eventId,
+          'author': {
+            'name': authorData['lastname'] ?? '',
+            'email': authorData['email'] ?? '',
+            'firstname': authorData['firstname'] ?? '',
+          },
+          'title': eventData['title'] ?? '',
+          'description': eventData['description'] ?? '',
+          'eventDate': eventData['eventDate'] ?? '',
+          'participants': participantsIds,
+        });
+      }
+
+      return eventsWithDetails;
+    });
   }
 }

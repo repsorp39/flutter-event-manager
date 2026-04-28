@@ -2,7 +2,7 @@ class EventModel {
   final String id;
   final String authorId;
   final String title;
-  final String description; // <-- Ajout de la description
+  final String description;
   final String eventDate;
 
   EventModel({
