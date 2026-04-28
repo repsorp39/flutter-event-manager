@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../screens/with_nav/create_event.dart';
+import '../screens/with_nav/profile_screen.dart';
 
 class MainShell extends StatefulWidget {
   const MainShell({super.key});
@@ -15,7 +16,7 @@ class _MainShellState extends State<MainShell> {
     const Center(child: Text('🧭 Discover', style: TextStyle(fontSize: 24))),
     const Center(child: Text('📅 My Events', style: TextStyle(fontSize: 24))),
     const CreateEventScreen(),
-    const Center(child: Text('👤 Profile', style: TextStyle(fontSize: 24))),
+    const ProfileScreen(),
   ];
 
   void _onItemTapped(int index) {

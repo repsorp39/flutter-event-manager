@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../utils/event.dart'; 
+import '../../utils/event.dart';
 
 class CreateEventScreen extends StatefulWidget {
   const CreateEventScreen({super.key});
@@ -14,7 +14,6 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
   final TextEditingController _dateController = TextEditingController();
   final TextEditingController _descController = TextEditingController();
 
- 
   bool _isLoading = false;
 
   Future<void> _selectDate(BuildContext context) async {
@@ -50,13 +49,12 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Veuillez remplir tous les champs')),
       );
-      return; 
+      return;
     }
 
     setState(() => _isLoading = true);
 
     try {
-
       await EventUtils.createEvent(
         title: _titleController.text,
         description: _descController.text,
@@ -126,7 +124,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                   children: [
                     const Center(
                       child: Text(
-                        'Create Event',
+                        'Créer un événement',
                         style: TextStyle(
                           fontSize: 32,
                           fontWeight: FontWeight.bold,
@@ -137,19 +135,19 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                     const SizedBox(height: 8),
                     const Center(
                       child: Text(
-                        'Set up the basics for your next\nbig gathering.',
+                        'Préparez les détails de votre\nprochain grand rassemblement.',
                         textAlign: TextAlign.center,
                         style: TextStyle(fontSize: 16, color: Colors.black87),
                       ),
                     ),
                     const SizedBox(height: 32),
 
-                    _buildLabel('Event Title'),
+                    _buildLabel('Titre de l\'événement'),
                     const SizedBox(height: 8),
                     _buildTextField(
-                      hintText: 'e.g. Annual Tech Conference',
+                      hintText: 'ex. Conférence Tech Annuelle',
                       prefixIcon: null,
-                      controller: _titleController, 
+                      controller: _titleController,
                     ),
                     const SizedBox(height: 24),
 
@@ -157,7 +155,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                     const SizedBox(height: 8),
 
                     _buildTextField(
-                      hintText: 'mm/dd/yyyy',
+                      hintText: 'jj/mm/aaaa',
                       prefixIcon: Icons.calendar_today_outlined,
                       suffixIcon: Icons.calendar_today,
                       controller: _dateController,
@@ -169,9 +167,9 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                     _buildLabel('Description'),
                     const SizedBox(height: 8),
                     _buildTextField(
-                      hintText: 'e.g. Add event details...',
+                      hintText: 'ex. Ajoutez les détails de l\'événement...',
                       maxLines: 4,
-                      controller: _descController, 
+                      controller: _descController,
                     ),
                     const SizedBox(height: 32),
 
@@ -191,7 +189,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                               ),
                             ),
                             child: const Text(
-                              'Cancel',
+                              'Annuler',
                               style: TextStyle(
                                 color: Colors.black,
                                 fontSize: 16,
@@ -204,9 +202,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
 
                         Expanded(
                           child: ElevatedButton(
-                            onPressed: _isLoading
-                                ? null
-                                : _submitEvent, 
+                            onPressed: _isLoading ? null : _submitEvent,
                             style: ElevatedButton.styleFrom(
                               backgroundColor: const Color(0xFF0F172A),
                               foregroundColor: Colors.white,
@@ -225,7 +221,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                                     ),
                                   )
                                 : const Text(
-                                    'Create',
+                                    'Créer',
                                     style: TextStyle(
                                       fontSize: 16,
                                       fontWeight: FontWeight.w600,
