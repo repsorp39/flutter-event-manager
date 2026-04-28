@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../screens/with_nav/create_event.dart';
 import '../screens/home_screen.dart';
+import '../screens/profile_screen.dart';
 
 class MainShell extends StatefulWidget {
   const MainShell({super.key});
@@ -14,19 +15,8 @@ class _MainShellState extends State<MainShell> {
 
   final List<Widget> _pages = [
     const HomeScreen(),
-    const Center(
-      child: Text(
-        '📅 Mes Événements',
-        style: TextStyle(fontSize: 24, color: Color(0xFF546E7A)),
-      ),
-    ),
     const CreateEventScreen(),
-    const Center(
-      child: Text(
-        '👤 Profil',
-        style: TextStyle(fontSize: 24, color: Color(0xFF546E7A)),
-      ),
-    ),
+    const ProfileScreen(),
   ];
 
   void _onItemTapped(int index) {
@@ -65,7 +55,11 @@ class _MainShellState extends State<MainShell> {
               size: 30,
               color: Color(0xFF1976D2),
             ),
-            onPressed: () {},
+            onPressed: () {
+              setState(() {
+                _selectedIndex = 2; // Redirige vers le profil
+              });
+            },
           ),
           const SizedBox(width: 8),
         ],
@@ -80,11 +74,6 @@ class _MainShellState extends State<MainShell> {
             icon: Icon(Icons.explore_outlined),
             activeIcon: Icon(Icons.explore),
             label: 'Découvrir',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.calendar_today_outlined),
-            activeIcon: Icon(Icons.calendar_today),
-            label: 'Mes Événements',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.add_box_outlined, size: 28),
