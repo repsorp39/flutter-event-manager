@@ -63,6 +63,16 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
+  void _navigateToEventDetails(Map<String, dynamic> event) {
+    // À implémenter: navigation vers la page de détails
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('Détails de "${event['title']}" - À implémenter'),
+        backgroundColor: const Color(0xFF1976D2),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -238,141 +248,156 @@ class _HomeScreenState extends State<HomeScreen> {
                           borderRadius: BorderRadius.circular(16),
                         ),
                         color: Colors.white,
-                        child: Padding(
-                          padding: const EdgeInsets.all(16),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              // Titre
-                              Text(
-                                event['title'],
-                                style: const TextStyle(
-                                  fontSize: 20,
-                                  fontWeight: FontWeight.bold,
-                                  color: Color(0xFF1A237E),
-                                ),
-                              ),
-                              const SizedBox(height: 8),
-
-                              // Auteur
-                              Row(
-                                children: [
-                                  const Icon(
-                                    Icons.person_outline,
-                                    size: 16,
-                                    color: Color(0xFF1976D2),
-                                  ),
-                                  const SizedBox(width: 4),
-                                  Text(
-                                    'Organisé par ${event['author']['firstname']} ${event['author']['name']}',
-                                    style: const TextStyle(
-                                      fontSize: 14,
-                                      color: Color(0xFF546E7A),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              const SizedBox(height: 8),
-
-                              // Date
-                              Row(
-                                children: [
-                                  const Icon(
-                                    Icons.calendar_today_outlined,
-                                    size: 16,
-                                    color: Color(0xFF1976D2),
-                                  ),
-                                  const SizedBox(width: 4),
-                                  Text(
-                                    event['eventDate'],
-                                    style: const TextStyle(
-                                      fontSize: 14,
-                                      color: Color(0xFF546E7A),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              const SizedBox(height: 12),
-
-                              // Description
-                              Text(
-                                event['description'],
-                                style: const TextStyle(
-                                  fontSize: 14,
-                                  color: Color(0xFF37474F),
-                                  height: 1.4,
-                                ),
-                                maxLines: 3,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                              const SizedBox(height: 16),
-
-                              // Participants
-                              Row(
-                                children: [
-                                  const Icon(
-                                    Icons.people_outline,
-                                    size: 16,
-                                    color: Color(0xFF1976D2),
-                                  ),
-                                  const SizedBox(width: 4),
-                                  Text(
-                                    '${(event['participants'] as List).length} participant${(event['participants'] as List).length > 1 ? 's' : ''}',
-                                    style: const TextStyle(
-                                      fontSize: 13,
-                                      color: Color(0xFF546E7A),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              const SizedBox(height: 12),
-
-                              // Bouton Rejoindre/Quitter avec loader
-                              SizedBox(
-                                width: double.infinity,
-                                child: ElevatedButton(
-                                  onPressed: isLoading
-                                      ? null
-                                      : () => _toggleParticipation(
-                                          event['id'],
-                                          event['title'],
-                                          isParticipating,
+                        child: InkWell(
+                          onTap: () => _navigateToEventDetails(event),
+                          borderRadius: BorderRadius.circular(16),
+                          child: Padding(
+                            padding: const EdgeInsets.all(16),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                // Titre avec flèche
+                                Row(
+                                  children: [
+                                    Expanded(
+                                      child: Text(
+                                        event['title'],
+                                        style: const TextStyle(
+                                          fontSize: 20,
+                                          fontWeight: FontWeight.bold,
+                                          color: Color(0xFF1A237E),
                                         ),
-                                  style: ElevatedButton.styleFrom(
-                                    backgroundColor: isParticipating
-                                        ? Colors.red
-                                        : Colors.green,
-                                    foregroundColor: Colors.white,
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(12),
+                                      ),
                                     ),
-                                    padding: const EdgeInsets.symmetric(
-                                      vertical: 12,
+                                    const Icon(
+                                      Icons.chevron_right_rounded,
+                                      size: 28,
+                                      color: Color(0xFF1976D2),
                                     ),
-                                    elevation: 2,
-                                  ),
-                                  child: isLoading
-                                      ? const SizedBox(
-                                          width: 20,
-                                          height: 20,
-                                          child: CircularProgressIndicator(
-                                            strokeWidth: 2,
-                                            color: Colors.white,
-                                          ),
-                                        )
-                                      : Text(
-                                          isParticipating
-                                              ? 'QUITTER'
-                                              : 'REJOINDRE',
-                                          style: const TextStyle(
-                                            fontWeight: FontWeight.bold,
-                                            fontSize: 14,
-                                            color: Colors.white,
-                                          ),
-                                        ),
+                                  ],
                                 ),
-                              ),
-                            ],
+                                const SizedBox(height: 8),
+
+                                // Auteur
+                                Row(
+                                  children: [
+                                    const Icon(
+                                      Icons.person_outline,
+                                      size: 16,
+                                      color: Color(0xFF1976D2),
+                                    ),
+                                    const SizedBox(width: 4),
+                                    Text(
+                                      'Organisé par ${event['author']['firstname']} ${event['author']['name']}',
+                                      style: const TextStyle(
+                                        fontSize: 14,
+                                        color: Color(0xFF546E7A),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: 8),
+
+                                // Date
+                                Row(
+                                  children: [
+                                    const Icon(
+                                      Icons.calendar_today_outlined,
+                                      size: 16,
+                                      color: Color(0xFF1976D2),
+                                    ),
+                                    const SizedBox(width: 4),
+                                    Text(
+                                      event['eventDate'],
+                                      style: const TextStyle(
+                                        fontSize: 14,
+                                        color: Color(0xFF546E7A),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: 12),
+
+                                // Description
+                                Text(
+                                  event['description'],
+                                  style: const TextStyle(
+                                    fontSize: 14,
+                                    color: Color(0xFF37474F),
+                                    height: 1.4,
+                                  ),
+                                  maxLines: 3,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                                const SizedBox(height: 16),
+
+                                // Participants
+                                Row(
+                                  children: [
+                                    const Icon(
+                                      Icons.people_outline,
+                                      size: 16,
+                                      color: Color(0xFF1976D2),
+                                    ),
+                                    const SizedBox(width: 4),
+                                    Text(
+                                      '${(event['participants'] as List).length} participant${(event['participants'] as List).length > 1 ? 's' : ''}',
+                                      style: const TextStyle(
+                                        fontSize: 13,
+                                        color: Color(0xFF546E7A),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: 12),
+
+                                // Bouton Rejoindre/Quitter avec loader
+                                SizedBox(
+                                  width: double.infinity,
+                                  child: ElevatedButton(
+                                    onPressed: isLoading
+                                        ? null
+                                        : () => _toggleParticipation(
+                                            event['id'],
+                                            event['title'],
+                                            isParticipating,
+                                          ),
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor: isParticipating
+                                          ? Colors.red
+                                          : Colors.green,
+                                      foregroundColor: Colors.white,
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(12),
+                                      ),
+                                      padding: const EdgeInsets.symmetric(
+                                        vertical: 12,
+                                      ),
+                                      elevation: 2,
+                                    ),
+                                    child: isLoading
+                                        ? const SizedBox(
+                                            width: 20,
+                                            height: 20,
+                                            child: CircularProgressIndicator(
+                                              strokeWidth: 2,
+                                              color: Colors.white,
+                                            ),
+                                          )
+                                        : Text(
+                                            isParticipating
+                                                ? 'QUITTER'
+                                                : 'REJOINDRE',
+                                            style: const TextStyle(
+                                              fontWeight: FontWeight.bold,
+                                              fontSize: 14,
+                                              color: Colors.white,
+                                            ),
+                                          ),
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                       );
