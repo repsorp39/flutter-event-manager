@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../utils/event.dart'; // Import de la logique Firebase
 
 class CreateEventScreen extends StatefulWidget {
   const CreateEventScreen({super.key});
@@ -8,7 +9,13 @@ class CreateEventScreen extends StatefulWidget {
 }
 
 class _CreateEventScreenState extends State<CreateEventScreen> {
+  // Contrôleurs pour récupérer les données saisies par l'utilisateur
+  final TextEditingController _titleController = TextEditingController();
   final TextEditingController _dateController = TextEditingController();
+  final TextEditingController _descController = TextEditingController();
+
+  // Indicateur de chargement
+  bool _isLoading = false;
 
   Future<void> _selectDate(BuildContext context) async {
     final DateTime? pickedDate = await showDatePicker(
@@ -28,8 +35,59 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
 
   @override
   void dispose() {
+    _titleController.dispose();
     _dateController.dispose();
+    _descController.dispose();
     super.dispose();
+  }
+
+  // Fonction pour envoyer le contenu à Firebase
+  Future<void> _submitEvent() async {
+    // Vérification basique des champs
+    if (_titleController.text.isEmpty ||
+        _dateController.text.isEmpty ||
+        _descController.text.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Veuillez remplir tous les champs')),
+      );
+      return; // On stoppe la fonction si un champ est vide
+    }
+
+    setState(() => _isLoading = true);
+
+    try {
+      // 🚀 Appel à notre utilitaire EventUtils (Firebase)
+      await EventUtils.createEvent(
+        title: _titleController.text,
+        description: _descController.text,
+        eventDate: _dateController.text,
+      );
+
+      // Succès
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Événement créé avec succès ! 🤩'),
+            backgroundColor: Colors.green,
+          ),
+        );
+        // On vide le formulaire
+        _titleController.clear();
+        _dateController.clear();
+        _descController.clear();
+      }
+    } catch (e) {
+      // En cas d'erreur
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Erreur: $e'), backgroundColor: Colors.red),
+        );
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _isLoading = false);
+      }
+    }
   }
 
   @override
@@ -91,6 +149,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                     _buildTextField(
                       hintText: 'e.g. Annual Tech Conference',
                       prefixIcon: null,
+                      controller: _titleController, // On rattache le titre
                     ),
                     const SizedBox(height: 24),
 
@@ -112,6 +171,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                     _buildTextField(
                       hintText: 'e.g. Add event details...',
                       maxLines: 4,
+                      controller: _descController, // On rattache la description
                     ),
                     const SizedBox(height: 32),
 
@@ -144,7 +204,9 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
 
                         Expanded(
                           child: ElevatedButton(
-                            onPressed: () {},
+                            onPressed: _isLoading
+                                ? null
+                                : _submitEvent, // La fameuse action Firebase !
                             style: ElevatedButton.styleFrom(
                               backgroundColor: const Color(0xFF0F172A),
                               foregroundColor: Colors.white,
@@ -153,13 +215,23 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                                 borderRadius: BorderRadius.circular(12),
                               ),
                             ),
-                            child: const Text(
-                              'Create',
-                              style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
+                            // Changement du texte s'il y a un chargement
+                            child: _isLoading
+                                ? const SizedBox(
+                                    height: 20,
+                                    width: 20,
+                                    child: CircularProgressIndicator(
+                                      color: Colors.white,
+                                      strokeWidth: 2,
+                                    ), // <- on peut juste utiliser un widget, oh wait 'CircularProgressIndicator'
+                                  )
+                                : const Text(
+                                    'Create',
+                                    style: TextStyle(
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
                           ),
                         ),
                       ],
