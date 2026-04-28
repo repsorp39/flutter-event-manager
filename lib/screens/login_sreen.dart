@@ -17,6 +17,17 @@ class _LoginScreenState extends State<LoginScreen> {
   bool _rememberMe = false;
   bool _isLoading = false;
 
+  double _responsiveFontSize(
+    double screenWidth, {
+    required double mobile,
+    required double tablet,
+    required double desktop,
+  }) {
+    if (screenWidth < 360) return mobile;
+    if (screenWidth < 600) return tablet;
+    return desktop;
+  }
+
   Future<void> _login() async {
     if (!_formKey.currentState!.validate()) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -102,6 +113,32 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
+    final headerFontSize = _responsiveFontSize(
+      screenWidth,
+      mobile: 20,
+      tablet: 24,
+      desktop: 26,
+    );
+    final titleFontSize = _responsiveFontSize(
+      screenWidth,
+      mobile: 18,
+      tablet: 24,
+      desktop: 26,
+    );
+    final bodyFontSize = _responsiveFontSize(
+      screenWidth,
+      mobile: 14,
+      tablet: 16,
+      desktop: 16,
+    );
+    final footerFontSize = _responsiveFontSize(
+      screenWidth,
+      mobile: 11,
+      tablet: 15,
+      desktop: 15,
+    );
+
     return Scaffold(
       body: Container(
         width: double.infinity,
@@ -136,25 +173,29 @@ class _LoginScreenState extends State<LoginScreen> {
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                           const SizedBox(height: 14),
-                        const Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Icon(
-                              Icons.event_available_rounded,
-                              size: 40,
-                              color: Color.fromARGB(255, 118, 55, 163),
-                            ),
-                            SizedBox(width: 10),
-                            Text(
-                              "Bon retour sur EventManager",
-                              style: TextStyle(
-                                fontSize: 24,
-                                fontWeight: FontWeight.bold,
+                          const SizedBox(height: 14),
+                        FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              const Icon(
+                                Icons.event_available_rounded,
+                                size: 40,
                                 color: Color.fromARGB(255, 118, 55, 163),
                               ),
-                            ),
-                          ],
+                              const SizedBox(width: 10),
+                              Text(
+                                "Bon retour sur EventManager",
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: headerFontSize,
+                                  fontWeight: FontWeight.bold,
+                                  color: const Color.fromARGB(255, 118, 55, 163),
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                         ClipRRect(
                           borderRadius: BorderRadius.circular(14),
@@ -167,19 +208,23 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                        
                         const SizedBox(height: 10),
-                        const Text(
+                        Text(
                           "Connexion",
+                          textAlign: TextAlign.center,
                           style: TextStyle(
-                            fontSize: 24,
+                            fontSize: titleFontSize,
                             fontWeight: FontWeight.bold,
-                            color: Color(0xFF3B4A5A),
+                            color: const Color(0xFF3B4A5A),
                           ),
                         ),
                         const SizedBox(height: 8),
-                        const Text(
+                        Text(
                           "Connectez-vous pour gérer vos événements.",
                           textAlign: TextAlign.center,
-                          style: TextStyle(color: Color.fromARGB(255, 118, 55, 163)),
+                          style: TextStyle(
+                            fontSize: bodyFontSize,
+                            color: const Color.fromARGB(255, 118, 55, 163),
+                          ),
                         ),
                         const SizedBox(height: 32),
                         const Align(
@@ -247,26 +292,50 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                         const SizedBox(height: 16),
                         Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Row(
-                              children: [
-                                Checkbox(
-                                  value: _rememberMe,
-                                  onChanged: (value) {
-                                    setState(() {
-                                      _rememberMe = value ?? false;
-                                    });
-                                  },
+                            Expanded(
+                              child: FittedBox(
+                                alignment: Alignment.centerLeft,
+                                fit: BoxFit.scaleDown,
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Checkbox(
+                                      value: _rememberMe,
+                                      visualDensity: VisualDensity.compact,
+                                      onChanged: (value) {
+                                        setState(() {
+                                          _rememberMe = value ?? false;
+                                        });
+                                      },
+                                    ),
+                                    Text(
+                                      "Se souvenir de moi",
+                                      style: TextStyle(fontSize: footerFontSize),
+                                    ),
+                                  ],
                                 ),
-                                const Text("Se souvenir de moi"),
-                              ],
+                              ),
                             ),
-                            TextButton(
-                              onPressed: () {},
-                              child: const Text(
-                                "Mot de passe oublié ?",
-                                style: TextStyle(color: Color.fromARGB(255, 118, 55, 163)),
+                            const SizedBox(width: 8),
+                            FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: TextButton(
+                                style: TextButton.styleFrom(
+                                  padding: EdgeInsets.zero,
+                                  minimumSize: Size.zero,
+                                  tapTargetSize:
+                                      MaterialTapTargetSize.shrinkWrap,
+                                ),
+                                onPressed: () {},
+                                child: Text(
+                                  "Mot de passe oublié ?",
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    fontSize: footerFontSize,
+                                    color: const Color.fromARGB(255, 118, 55, 163),
+                                  ),
+                                ),
                               ),
                             ),
                           ],
@@ -293,20 +362,26 @@ class _LoginScreenState extends State<LoginScreen> {
                                       color: Colors.white,
                                     ),
                                   )
-                                : const Text(
+                                : Text(
                                     "Se connecter",
                                     style: TextStyle(
-                                      fontSize: 16,
+                                      fontSize: bodyFontSize,
                                       fontWeight: FontWeight.bold,
                                     ),
                                   ),
                           ),
                         ),
                         const SizedBox(height: 24),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
+                        Wrap(
+                          alignment: WrapAlignment.center,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          spacing: 4,
                           children: [
-                            const Text("Vous n'avez pas de compte ?"),
+                            Text(
+                              "Vous n'avez pas de compte ?",
+                              textAlign: TextAlign.center,
+                              style: TextStyle(fontSize: footerFontSize),
+                            ),
                             TextButton(
                               onPressed: () {
                                 Navigator.push(
@@ -316,10 +391,12 @@ class _LoginScreenState extends State<LoginScreen> {
                                   ),
                                 );
                               },
-                              child: const Text(
+                              child: Text(
                                 "Créer un compte",
+                                textAlign: TextAlign.center,
                                 style: TextStyle(
-                                  color: Color.fromARGB(255, 118, 55, 163),
+                                  fontSize: footerFontSize,
+                                  color: const Color.fromARGB(255, 118, 55, 163),
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
