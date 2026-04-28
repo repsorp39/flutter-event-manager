@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:event_manager/screens/register_screen.dart';
+import 'package:event_manager/shared/main_shell.dart'; // import de MainShell
 import 'package:event_manager/utils/auth.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
@@ -64,10 +65,15 @@ class _LoginScreenState extends State<LoginScreen> {
       }
 
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
+        const SnackBar(
           content: Text("Connexion réussie. Bienvenue !"),
-          backgroundColor: const Color(0xFF5E8C6A),
+          backgroundColor: Color(0xFF5E8C6A),
         ),
+      );
+
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (context) => const MainShell()),
       );
     } on FirebaseAuthException catch (e) {
       if (!mounted) return;

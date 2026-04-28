@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../utils/event.dart'; // Import de la logique Firebase
+import '../../utils/event.dart'; 
 
 class CreateEventScreen extends StatefulWidget {
   const CreateEventScreen({super.key});
@@ -14,7 +14,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
   final TextEditingController _dateController = TextEditingController();
   final TextEditingController _descController = TextEditingController();
 
-  // Indicateur de chargement
+ 
   bool _isLoading = false;
 
   Future<void> _selectDate(BuildContext context) async {
@@ -50,13 +50,13 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Veuillez remplir tous les champs')),
       );
-      return; // On stoppe la fonction si un champ est vide
+      return; 
     }
 
     setState(() => _isLoading = true);
 
     try {
-      // 🚀 Appel à notre utilitaire EventUtils (Firebase)
+
       await EventUtils.createEvent(
         title: _titleController.text,
         description: _descController.text,
@@ -67,7 +67,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('Événement créé avec succès ! 🤩'),
+            content: Text('Événement créé avec succès !'),
             backgroundColor: Colors.green,
           ),
         );
@@ -149,7 +149,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                     _buildTextField(
                       hintText: 'e.g. Annual Tech Conference',
                       prefixIcon: null,
-                      controller: _titleController, // On rattache le titre
+                      controller: _titleController, 
                     ),
                     const SizedBox(height: 24),
 
@@ -171,7 +171,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                     _buildTextField(
                       hintText: 'e.g. Add event details...',
                       maxLines: 4,
-                      controller: _descController, // On rattache la description
+                      controller: _descController, 
                     ),
                     const SizedBox(height: 32),
 
@@ -206,7 +206,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                           child: ElevatedButton(
                             onPressed: _isLoading
                                 ? null
-                                : _submitEvent, // La fameuse action Firebase !
+                                : _submitEvent, 
                             style: ElevatedButton.styleFrom(
                               backgroundColor: const Color(0xFF0F172A),
                               foregroundColor: Colors.white,
@@ -215,7 +215,6 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                                 borderRadius: BorderRadius.circular(12),
                               ),
                             ),
-                            // Changement du texte s'il y a un chargement
                             child: _isLoading
                                 ? const SizedBox(
                                     height: 20,
@@ -223,7 +222,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                                     child: CircularProgressIndicator(
                                       color: Colors.white,
                                       strokeWidth: 2,
-                                    ), // <- on peut juste utiliser un widget, oh wait 'CircularProgressIndicator'
+                                    ),
                                   )
                                 : const Text(
                                     'Create',

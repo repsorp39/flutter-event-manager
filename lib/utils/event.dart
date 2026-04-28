@@ -14,18 +14,17 @@ class EventUtils {
   }) async {
     try {
       final user = _auth.currentUser;
-      // On remet la vraie vérification : le user ДОIT être connecté
       if (user == null) throw Exception('Vous devez être connecté.');
 
       final event = EventModel(
-        id: '', // Firebase va générer l'ID
+        id: '', 
         authorId: user.uid,
         title: title,
         description: description,
         eventDate: eventDate,
       );
 
-      // _collection.add() va créer un nouveau document dans la collection "events"
+
       await _collection.add(event.toMap());
     } on FirebaseException catch (e) {
       throw Exception('Erreur Firestore : ${e.message}');
